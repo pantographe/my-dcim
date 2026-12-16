@@ -1,16 +1,18 @@
 # frozen_string_literal: true
 
 class MovesProjectStepsController < ApplicationController
-  before_action :set_moves_project
-  before_action :redirect_if_archived, except: %i[frame print]
-  before_action :set_moves_project_step, only: %i[frame print execute]
+  before_action :set_moves_project, except: :show
+  before_action :redirect_if_archived, except: %i[frame print show]
+  before_action :set_moves_project_step, only: %i[frame print execute show]
   before_action :set_frame_updated, only: %i[frame print]
 
   before_action do
     breadcrumb.add_step(MovesProject.model_name.human.pluralize, moves_projects_path)
     breadcrumb.add_step(@moves_project_step.moves_project, moves_project_path(@moves_project_step.moves_project))
-    breadcrumb.add_step(@moves_project_step, moves_project_step_moves_path(@moves_project_step)) unless action_name == "index"
+    breadcrumb.add_step(@moves_project_step, moves_project_step_path(@moves_project_step)) unless action_name == "index"
   end
+
+  def show; end
 
   def frame; end
 
@@ -51,13 +53,17 @@ class MovesProjectStepsController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_moves_project_step
-    authorize! @moves_project_step = @moves_project.steps.find(params.expect(:id))
+    authorize! @moves_project_step = scoped_steps.find(params.expect(:id))
+  end
+
+  def scoped_steps
+    @moves_project&.steps || MovesProjectStep
   end
 
   def set_frame_updated
     authorize! @frame = Frame.friendly.find(params[:frame_id]), with: FramePolicy, to: :show?
     @servers = @moves_project_step.servers_at_current_step_for(@frame)
     @moves = @moves_project_step.moves_for_frame(@frame)
-    @move_connections = @moves_project_step.moves_planned_at_current_step.map(&:connections).flatten
+    @move_connections = @moves_project_step.move_connections
   end
 end

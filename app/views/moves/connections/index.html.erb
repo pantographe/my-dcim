@@ -1,8 +1,8 @@
-<% breadcrumb.add_step(title = @move.decorated.display_name) %>
+<% breadcrumb.add_step(title = @step.to_s) %>
 
 <%= render Page::HeadingComponent.new(
       title:, breadcrumb:,
-      back_button_url: moves_project_step_move_path(@move.step, @move),
+      back_button_url: moves_project_step_path(@step),
     ) %>
 
 <div class="p-4 border-top d-flex flex-column row-gap-4">
@@ -11,7 +11,7 @@
       <%= render List::DataTableComponent.new(@move_connections) do |table| %>
         <% if allowed_to?(:destroy?, with: Move::ConnectionPolicy) %>
           <% table.with_bulk_action(
-               url: bulk_move_connections_path(@move),
+               url: bulk_moves_project_step_connections_path(@step),
                method: :delete,
                class: "btn btn-danger btn-sm",
                data: { turbo_confirm: t("action.confirm") },
@@ -50,12 +50,12 @@
         <% table.with_column(style: "min-width: 70px; width: 70px") do |move_connection| %>
           <div class="btn-group btn-group-sm" role="group" aria-label="...">
             <% if allowed_to?(:update?, move_connection) %>
-              <%= link_to edit_move_connection_path(@move, move_connection),
+              <%= link_to edit_moves_project_step_connection_path(@step, move_connection),
                           class: "btn btn-outline-info js_connection_edit_link_to",
                           title: t("action.edit"),
                           data: {
                             controller: "tooltip",
-                            url: edit_move_connection_path(@move, move_connection),
+                            url: edit_moves_project_step_connection_path(@step, move_connection),
                           },
                           aria: {
                             label: t("action.edit"),
@@ -66,7 +66,7 @@
             <% end %>
 
             <% if allowed_to?(:destroy?, move_connection) %>
-              <%= link_to move_connection_path(@move, move_connection),
+              <%= link_to moves_project_step_connection_path(@step, move_connection),
                           title: t("action.delete"),
                           method: :delete,
                           data: {

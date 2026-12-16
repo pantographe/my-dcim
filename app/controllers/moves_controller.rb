@@ -2,7 +2,7 @@
 
 class MovesController < ApplicationController # rubocop:disable Metrics/ClassLength
   before_action :set_moves_project_step
-  before_action :redirect_if_archived, except: %i[index show load_server load_frame load_connection]
+  before_action :redirect_if_archived, except: %i[show load_server load_frame load_connection]
   before_action :set_move, only: %i[show edit update destroy execute remove_existing_connections]
   before_action :set_move_connections, only: %i[show]
   before_action :load_form_data, only: %i[new edit]
@@ -12,13 +12,8 @@ class MovesController < ApplicationController # rubocop:disable Metrics/ClassLen
 
     if params[:moves_project_step_id]
       breadcrumb.add_step(@moves_project_step.moves_project, moves_project_path(@moves_project_step.moves_project))
-      breadcrumb.add_step(@moves_project_step, moves_project_step_moves_path(@moves_project_step)) unless action_name == "index"
+      breadcrumb.add_step(@moves_project_step, moves_project_step_path(@moves_project_step)) unless action_name == "index"
     end
-  end
-
-  def index
-    @moves_project = @moves_project_step.moves_project
-    authorize! @moves = @moves_project_step.moves.order(created_at: :asc)
   end
 
   def show
@@ -218,7 +213,7 @@ class MovesController < ApplicationController # rubocop:disable Metrics/ClassLen
   end
 
   def set_move_connections
-    @move_connections = @move.step.moves_planned_at_current_step.map(&:connections).flatten
+    @move_connections = @move.step.move_connections.not_executed
   end
 
   # Never trust parameters from the scary internet, only allow the white list through.

@@ -9,6 +9,6 @@
 <div class="col-12 p-4 border-top">
   <%= render DeleteDependencyComponent.new(
         @move_connection,
-        confirmation_path: move_connection_path(@move, @move_connection, confirm: true, back_to: params[:back_to]),
+        confirmation_path: moves_project_step_connection_path(@move_connection.step, @move_connection, confirm: true, back_to: params[:back_to]),
       ) %>
 </div>

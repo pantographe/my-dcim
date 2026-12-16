@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Bulk::Moves::ConnectionsController do
   describe "DELETE #destroy" do
     subject(:response) do
-      delete bulk_move_connections_path(move_id, ids:)
+      delete bulk_moves_project_step_connections_path(step_id, ids:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end

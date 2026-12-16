@@ -3,7 +3,7 @@ $("#edit_port_modal .modal-body").html("<%= escape_javascript(
                                                      locals: {
                                                        remote: true,
                                                        move_connection: @move_connection,
-                                                       url: move_connections_path(@move),
+                                                       url: moves_project_step_connections_path(@step),
                                                        all_servers_per_frames: @all_servers_per_frames,
                                                      }),
                                             ) %>");

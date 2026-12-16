@@ -8,7 +8,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "GET #index" do
     subject(:response) do
-      get move_connections_path(move)
+      get moves_project_step_connections_path(step)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -21,7 +21,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "GET #new" do
     subject(:response) do
-      get new_move_connection_path(move, params: { port_from_id: ports(:one).id })
+      get new_moves_project_step_connection_path(step, params: { port_from_id: ports(:one).id })
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -34,7 +34,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "GET #edit" do
     subject(:response) do
-      get edit_move_connection_path(move, move_connection)
+      get edit_moves_project_step_connection_path(step, move_connection)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -47,7 +47,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "POST #create" do
     subject(:response) do
-      post(move_connections_path(move), params:)
+      post(moves_project_step_connections_path(step), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -84,7 +84,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "PATCH #update" do
     subject(:response) do
-      patch(move_connection_path(move, move_connection), params:)
+      patch(moves_project_step_connection_path(step, move_connection), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -127,7 +127,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "DELETE #destroy" do
     subject(:response) do
-      delete move_connection_path(move, move_connection, **params)
+      delete moves_project_step_connection_path(step, move_connection, **params)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -161,7 +161,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "POST #load_destination_server" do
     subject(:response) do
-      post(update_destination_server_move_connections_path(move, format:), params:)
+      post(update_destination_server_moves_project_step_connections_path(step, format:), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end

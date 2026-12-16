@@ -621,10 +621,6 @@ fr:
     add_new: Ajouter un châssis
 
   moves:
-    index:
-      planned_on: Planifié le
-      new_move: Prévoir un déplacement
-      edit_connections: Modifier les connexions
     show:
       remove_existing_connections: Supprimer les connexions existantes
     new:
@@ -728,6 +724,10 @@ fr:
       archived: Ce projet est archivé
 
   moves_project_steps:
+    show:
+      planned_on: Planifié le
+      new_move: Prévoir un déplacement
+      edit_connections: Modifier les connexions
     frame:
       title: État de %{frame} à l'étape
       applied_moves: Déplacements appliqués

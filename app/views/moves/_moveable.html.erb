@@ -25,7 +25,7 @@
 
     <script type="text/javascript" nonce="<%= request.content_security_policy_nonce %>">
       document.querySelectorAll(".server .port").forEach((port) => {
-        let url = "<%= new_move_connection_path(move) %>?port_from_id=" + port.id
+        let url = "<%= new_moves_project_step_connection_path (move.step) %>?port_from_id=" + port.id
 
         port.href = port.dataset.url = url
       })
