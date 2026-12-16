@@ -12,8 +12,9 @@
 
     <div class="row row-cols-1 row-cols-lg-2 row-gap-4">
       <div class="col d-flex flex-column row-gap-4">
-      <% PowerDistributionUnit::Block::LOCATIONS.each do |location| %>
-        <% field_name = :"#{location}_blocks" %>
+        <% PowerDistributionUnit::Block::LOCATIONS.each do |location| %>
+          <% field_name = :"#{location}_blocks" %>
+
           <fieldset data-controller="nested-form">
             <%= render CardComponent.new(extra_classes: "bg-body-tertiary") do |card| %>
               <% card.with_header do %>

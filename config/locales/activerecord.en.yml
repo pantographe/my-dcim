@@ -225,7 +225,7 @@ en:
         grafana_url: Monitoring URL
       power_distribution_unit/block/location:
         top: Top blocks
-        midlle: Middle blocks
+        middle: Middle blocks
         bottom: Bottom blocks
       power_distribution_unit/card:
         first_position: First port position
