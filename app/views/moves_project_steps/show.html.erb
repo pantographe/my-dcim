@@ -166,6 +166,12 @@
     </div>
   <% end %>
 
+  <%= render partial: "moves/connections/table",
+             locals: {
+               step: @step,
+               move_connections: @step.move_connections
+             } %>
+
   <%= render partial: "moves_project_steps/frames_grid",
              locals: {
                moves_project_step: @moves_project_step,

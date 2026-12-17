@@ -662,7 +662,7 @@ fr:
         existing_connections_removed: Les connexions existantes ont été supprimées
 
     connections:
-      index:
+      table:
         new_move_connection: Nouvelle connection
         representation_title: Représentation
         extra_connection_destroyed: La connexion existante du port de destination sera supprimée

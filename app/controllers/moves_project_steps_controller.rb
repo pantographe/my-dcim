@@ -2,6 +2,7 @@
 
 class MovesProjectStepsController < ApplicationController
   before_action :set_moves_project, except: :show
+  before_action :set_step, only: :show
   before_action :redirect_if_archived, except: %i[frame print show]
   before_action :set_moves_project_step, only: %i[frame print execute show]
   before_action :set_frame_updated, only: %i[frame print]
@@ -54,6 +55,10 @@ class MovesProjectStepsController < ApplicationController
   # Use callbacks to share common setup or constraints between actions.
   def set_moves_project_step
     authorize! @moves_project_step = scoped_steps.find(params.expect(:id))
+  end
+
+  def set_step
+    authorize! @step = MovesProjectStep.find(params[:id])
   end
 
   def scoped_steps
