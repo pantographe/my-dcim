@@ -135,14 +135,11 @@
 
   <%= render partial: "moveable", locals: { move: @move, moveable: @move.moveable } %>
 
-
-  <%  # TODO: use move connection processor when available
-      #render HasManyTurboFrameComponent.new(
-      #  Move::Connection.model_name.human.pluralize,
-      #  url: move_connections_path(@move),
-      #  frame_id: dom_id(Move::Connection, :table),
-      #)
-   %>
+  <%= render partial: "moves/connections/table",
+             locals: {
+               step: @move.step,
+               move_connections: @move.associated_connections
+             } %>
 
   <%= render ChangelogEntries::ObjectListComponent.new(@move) %>
 </div>

@@ -97,6 +97,8 @@ class Move < ApplicationRecord
   end
 
   def associated_connections
-    step.move_connections.where(port_from: moveable.ports)
+    step.move_connections.where(port_from: moveable.ports).or(
+      step.move_connections.where(port_to: moveable.ports),
+    )
   end
 end
