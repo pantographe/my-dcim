@@ -2,19 +2,17 @@
 
 module Moves
   class ConnectionsController < ApplicationController
-    before_action :set_move
-    before_action :set_move_connection, only: %i[edit update destroy]
+    before_action :set_step
     before_action :set_move_connections, only: %i[new create edit update update_destination_server]
+    before_action :set_move_connection, only: %i[edit update destroy]
     before_action :set_all_servers_per_frames, only: %i[new create edit update]
 
     before_action do
       breadcrumb.add_step(MovesProject.model_name.human.pluralize, moves_projects_path)
-      breadcrumb.add_step(@move.moves_project, moves_project_path(@move.moves_project))
-      breadcrumb.add_step(@move.step, moves_project_step_moves_path(@move.step))
     end
 
     before_action except: %i[index] do
-      breadcrumb.add_step(@move.decorated.display_name, move_connections_path(@move))
+      breadcrumb.add_step(@step, moves_project_step_path(@step))
     end
 
     def index
@@ -22,12 +20,12 @@ module Moves
     end
 
     def new
-      if (move_connection = Move::Connection.where(move: @move).find_by(port_from_id: params[:port_from_id]))
-        redirect_to edit_move_connection_path(@move, move_connection)
+      if (move_connection = scoped_move_connections.find_by(port_from_id: params[:port_from_id]))
+        redirect_to edit_moves_project_step_connection_path(@step, move_connection)
       end
 
       authorize! @move_connection = scoped_move_connections.new
-      @move_connection.port_from = port = Port.find(params[:port_from_id])
+      @move_connection.port_from = port = Port.find(params.expect(:port_from_id))
       @move_connection.vlans = port.vlans
 
       if (connection = port.connection.presence)
@@ -44,8 +42,8 @@ module Moves
 
       respond_to do |format|
         if @move_connection.save
-          format.html { redirect_to_new_or_to(moves_project_step_move_path(@move.step, @move), notice: t(".flashes.created")) }
-          format.json { render :show, status: :created, location: move_connections_path(@move) }
+          format.html { redirect_to_new_or_to(moves_project_step_path(@step), notice: t(".flashes.created")) }
+          format.json { render :show, status: :created, location: moves_project_step_path(@step) }
         else
           format.html { render :new, status: :unprocessable_content }
           format.json { render json: @move_connection.errors, status: :unprocessable_content }
@@ -56,8 +54,8 @@ module Moves
     def update
       respond_to do |format|
         if @move_connection.update(move_connection_params)
-          format.html { redirect_to moves_project_step_move_path(@move.step, @move), notice: t(".flashes.updated") }
-          format.json { render :show, status: :ok, location: move_connections_path(@move) }
+          format.html { redirect_to moves_project_step_path(@step), notice: t(".flashes.updated") }
+          format.json { render :show, status: :ok, location: moves_project_step_path(@step) }
         else
           format.html { render :edit, status: :unprocessable_content }
           format.json { render json: @move_connection.errors, status: :unprocessable_content }
@@ -69,7 +67,7 @@ module Moves
     def destroy
       @move_connection.destroy
       respond_to do |format|
-        format.html { redirect_back_to_param_or moves_project_step_move_path(@move.step, @move), notice: t(".flashes.destroyed") }
+        format.html { redirect_back_to_param_or moves_project_step_path(@step), notice: t(".flashes.destroyed") }
         format.json { head :no_content }
       end
     end
@@ -86,27 +84,27 @@ module Moves
 
     private
 
-    def set_move
-      authorize! @move = Move.find(params[:move_id])
-    end
-
-    def set_move_connections
-      @move_connections = @move.step.moves_planned_at_current_step.map(&:connections).flatten
+    def set_step
+      @step = MovesProjectStep.find(params[:moves_project_step_id])
     end
 
     def scoped_move_connections
-      @move.connections
+      @step.move_connections.order(:created_at)
     end
 
     def set_move_connection
       authorize! @move_connection = scoped_move_connections.find(params[:id])
     end
 
+    def set_move_connections
+      @move_connections = scoped_move_connections
+    end
+
     def set_all_servers_per_frames
       @all_servers_per_frames = Frame.order(:name).to_h do |frame|
         [
           frame.name,
-          @move.step.servers_at_current_step_for(frame).map { |v| [v.name, v.to_gid] } +
+          @step.servers_at_current_step_for(frame).map { |v| [v.name, v.to_gid] } +
             frame.power_distribution_units.map { |p| [p.name, p.to_gid] },
         ]
       end

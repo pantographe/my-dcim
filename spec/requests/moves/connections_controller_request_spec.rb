@@ -3,25 +3,12 @@
 require "rails_helper"
 
 RSpec.describe Moves::ConnectionsController do
-  let(:move) { moves(:one) }
+  let(:step) { moves_project_steps(:one) }
   let(:move_connection) { move_connections(:one) }
-
-  describe "GET #index" do
-    subject(:response) do
-      get move_connections_path(move)
-
-      @response # rubocop:disable RSpec/InstanceVariable
-    end
-
-    include_context "with authenticated admin"
-
-    it { expect(response).to have_http_status(:success) }
-    it { expect(response).to render_template(:index) }
-  end
 
   describe "GET #new" do
     subject(:response) do
-      get new_move_connection_path(move, params: { port_from_id: ports(:one).id })
+      get new_moves_project_step_connection_path(step, params: { port_from_id: ports(:one).id })
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -34,7 +21,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "GET #edit" do
     subject(:response) do
-      get edit_move_connection_path(move, move_connection)
+      get edit_moves_project_step_connection_path(step, move_connection)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -47,7 +34,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "POST #create" do
     subject(:response) do
-      post(move_connections_path(move), params:)
+      post(moves_project_step_connections_path(step), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -59,7 +46,7 @@ RSpec.describe Moves::ConnectionsController do
 
     context "with valid parameters" do
       it { expect { response }.to change(Move::Connection, :count).by(1) }
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
     end
 
     context "with no attributes" do
@@ -84,7 +71,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "PATCH #update" do
     subject(:response) do
-      patch(move_connection_path(move, move_connection), params:)
+      patch(moves_project_step_connection_path(step, move_connection), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -102,7 +89,7 @@ RSpec.describe Moves::ConnectionsController do
         end.to change(move_connection, :cable_name).to("new name")
       end
 
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
       it { expect(response).to have_http_status(:redirect) }
     end
 
@@ -127,7 +114,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "DELETE #destroy" do
     subject(:response) do
-      delete move_connection_path(move, move_connection, **params)
+      delete moves_project_step_connection_path(step, move_connection, **params)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
@@ -147,7 +134,7 @@ RSpec.describe Moves::ConnectionsController do
     context "with confirm" do
       it { expect(response).to have_http_status(:redirect) }
       it { expect { response }.to change(Move::Connection, :count).by(-1) }
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
     end
 
     context "with custom back_to" do
@@ -161,7 +148,7 @@ RSpec.describe Moves::ConnectionsController do
 
   describe "POST #load_destination_server" do
     subject(:response) do
-      post(update_destination_server_move_connections_path(move, format:), params:)
+      post(update_destination_server_moves_project_step_connections_path(step, format:), params:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end

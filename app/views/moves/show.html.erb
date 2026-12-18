@@ -3,7 +3,7 @@
 <%= render Page::HeadingComponent.new(
       title:,
       breadcrumb:,
-      back_button_url: moves_project_step_moves_path(@moves_project_step),
+      back_button_url: moves_project_step_path(@moves_project_step),
     ) do |heading| %>
   <% heading.with_right_content do %>
     <% unless @move.executed? || @move.moves_project.archived? %>
@@ -38,7 +38,7 @@
               <% end %>
             </li>
           <% end %>
-          <% if allowed_to?(:create, @move.connections.build) %>
+          <% if allowed_to?(:create, @move.associated_connections.build) %>
             <li>
               <%= link_to remove_existing_connections_moves_project_step_move_path(@moves_project_step, @move),
                 class: "dropdown-item",
@@ -135,11 +135,11 @@
 
   <%= render partial: "moveable", locals: { move: @move, moveable: @move.moveable } %>
 
-  <%= render HasManyTurboFrameComponent.new(
-        Move::Connection.model_name.human.pluralize,
-        url: move_connections_path(@move),
-        frame_id: dom_id(Move::Connection, :table),
-      ) %>
+  <%= render partial: "moves/connections/table",
+             locals: {
+               step: @move.step,
+               move_connections: @move.associated_connections
+             } %>
 
   <%= render ChangelogEntries::ObjectListComponent.new(@move) %>
 </div>

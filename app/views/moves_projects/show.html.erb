@@ -56,7 +56,7 @@
               <h4 class="mb-0">
                 <span class="bi bi-bar-chart-fill text-body-tertiary me-1"></span>
                 <%= link_to moves_project_step,
-                            moves_project_step_moves_path(moves_project_step),
+                            moves_project_step_path(moves_project_step),
                             class: "link-body-emphasis link-offset-2 link-underline-opacity-25 link-underline-opacity-75-hover" %>
               </h4>
               <% if date = moves_project_step.date %>
@@ -82,7 +82,7 @@
           </div>
 
           <%= turbo_frame_tag(
-                dom_id(Move, :table), loading: :lazy, src: moves_project_step_moves_path(moves_project_step),
+                dom_id(Move, :table), loading: :lazy, src: moves_project_step_path(moves_project_step),
               ) do %>
             <div class="w-100 d-flex justify-content-center align-items-center gap-3">
               <span role="status"><%= t("has_many_turbo_frame_component.loading") %></span>

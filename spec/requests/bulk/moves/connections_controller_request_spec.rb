@@ -5,19 +5,19 @@ require "rails_helper"
 RSpec.describe Bulk::Moves::ConnectionsController do
   describe "DELETE #destroy" do
     subject(:response) do
-      delete bulk_move_connections_path(move_id, ids:)
+      delete bulk_moves_project_step_connections_path(step_id, ids:)
 
       @response # rubocop:disable RSpec/InstanceVariable
     end
 
-    let(:move) { moves(:one) }
-    let(:move_id) { move.id }
+    let(:step) { moves_project_steps(:one) }
+    let(:step_id) { step.id }
     let(:ids) { [move_connections(:one).id, move_connections(:three).id] }
 
     include_context "with authenticated admin"
 
     context "with non existing move" do
-      let(:move_id) { 999 }
+      let(:step_id) { 999 }
 
       it { expect { response }.to raise_error(ActiveRecord::RecordNotFound) }
     end
@@ -30,7 +30,7 @@ RSpec.describe Bulk::Moves::ConnectionsController do
 
     context "with move connections with no associations" do
       it { expect { response }.to change(Move::Connection, :count).by(-2) }
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
     end
   end
 end

@@ -7,15 +7,6 @@ RSpec.describe MovesController do
   let(:step) { move.step }
   let(:server) { servers(:one) }
 
-  describe "GET #index" do
-    include_context "with authenticated writer"
-
-    before { get moves_project_step_moves_path(step) }
-
-    it { expect(response).to have_http_status(:success) }
-    it { expect(response).to render_template(:index) }
-  end
-
   describe "GET #show" do
     subject(:response) do
       get moves_project_step_move_path(step, move, format:)

@@ -1,12 +1,12 @@
 <% breadcrumb.add_step(t("action.create")) %>
 
-<%= render Page::HeadingNewComponent.new(resource: @move_connection, title: t(".title"), breadcrumb:) %>
+<%= render Page::HeadingNewComponent.new(resource: @move_connection, title: t(".title"), breadcrumb:, back_button_url: moves_project_step_path(@step)) %>
 
 <div class="col-12 p-4 border-top">
   <%= render partial: "form",
              locals: {
                move_connection: @move_connection,
-               url: move_connections_path(@move),
+               url: moves_project_step_connections_path(@step),
                all_servers_per_frames: @all_servers_per_frames,
              } %>
 </div>
