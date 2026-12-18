@@ -3,21 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Moves::ConnectionsController do
-  let(:move) { moves(:one) }
+  let(:step) { moves_project_steps(:one) }
   let(:move_connection) { move_connections(:one) }
-
-  describe "GET #index" do
-    subject(:response) do
-      get moves_project_step_connections_path(step)
-
-      @response # rubocop:disable RSpec/InstanceVariable
-    end
-
-    include_context "with authenticated admin"
-
-    it { expect(response).to have_http_status(:success) }
-    it { expect(response).to render_template(:index) }
-  end
 
   describe "GET #new" do
     subject(:response) do
@@ -59,7 +46,7 @@ RSpec.describe Moves::ConnectionsController do
 
     context "with valid parameters" do
       it { expect { response }.to change(Move::Connection, :count).by(1) }
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
     end
 
     context "with no attributes" do
@@ -102,7 +89,7 @@ RSpec.describe Moves::ConnectionsController do
         end.to change(move_connection, :cable_name).to("new name")
       end
 
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
       it { expect(response).to have_http_status(:redirect) }
     end
 
@@ -147,7 +134,7 @@ RSpec.describe Moves::ConnectionsController do
     context "with confirm" do
       it { expect(response).to have_http_status(:redirect) }
       it { expect { response }.to change(Move::Connection, :count).by(-1) }
-      it { expect(response).to redirect_to(moves_project_step_move_path(move.step, move)) }
+      it { expect(response).to redirect_to(moves_project_step_path(step)) }
     end
 
     context "with custom back_to" do

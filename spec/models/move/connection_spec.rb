@@ -23,7 +23,7 @@ RSpec.describe Move::Connection do
     end
 
     context "without port_from and port_to specified" do
-      subject(:move_connection) { described_class.new(step: move_project_steps(:one)) }
+      subject(:move_connection) { described_class.new(step: moves_project_steps(:one)) }
 
       it { expect(move_connection.ports).to eq([]) }
     end

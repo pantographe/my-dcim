@@ -34,7 +34,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :move_connections, except: %i[show], controller: "moves/connections", as: :connections, path: :connections do
+    resources :move_connections, except: %i[show index], controller: "moves/connections", as: :connections, path: :connections do
       post :update_destination_server, on: :collection
     end
   end

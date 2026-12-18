@@ -119,7 +119,7 @@ function select_server(server_id){
       console.log("Selected server : " + JSON.stringify(server_id));
       $.ajax({
         method: "GET",
-        url: "<%= load_server_moves_project_step_path(moves_project_step) %>",
+        url: "<%= load_server_moves_project_step_moves_path(moves_project_step) %>",
         data: { server_id: server_id }
       }).done(function(){
         document.getElementById("servers_server_container").classList.remove("d-none");
@@ -136,7 +136,7 @@ function select_frame(frame_id, view){
       console.log("Selected frame : " + JSON.stringify(frame_id));
       $.ajax({
         method: "GET",
-        url: "<%= load_frame_moves_project_step_path(moves_project_step) %>",
+        url: "<%= load_frame_moves_project_step_moves_path(moves_project_step) %>",
         data: { frame_id: frame_id, view: view }
       }).done(function(){
         // $('#frame').show();

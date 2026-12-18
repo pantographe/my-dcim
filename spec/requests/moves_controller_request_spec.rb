@@ -7,15 +7,6 @@ RSpec.describe MovesController do
   let(:step) { move.step }
   let(:server) { servers(:one) }
 
-  describe "GET #index" do
-    include_context "with authenticated writer"
-
-    before { get moves_project_step_path(step) }
-
-    it { expect(response).to have_http_status(:success) }
-    it { expect(response).to render_template(:index) }
-  end
-
   describe "GET #show" do
     subject(:response) do
       get moves_project_step_move_path(step, move, format:)
@@ -92,7 +83,7 @@ RSpec.describe MovesController do
 
   describe "POST #create" do
     subject(:response) do
-      post moves_project_step_path(step), params: params
+      post moves_project_step_moves_path(step), params: params
 
       # NOTE: used to simplify usage and custom test done in final spec file.
       @response # rubocop:disable RSpec/InstanceVariable
@@ -143,7 +134,7 @@ RSpec.describe MovesController do
 
     context "with a params[:unscoped] passed" do
       subject(:response) do
-        post moves_project_step_path(step), params: params
+        post moves_project_step_moves_path(step), params: params
 
         # NOTE: used to simplify usage and custom test done in final spec file.
         @response # rubocop:disable RSpec/InstanceVariable
@@ -157,7 +148,7 @@ RSpec.describe MovesController do
 
     context "with a params[:unscoped] passed and invalid params" do
       subject(:response) do
-        post moves_project_step_path(step), params: params
+        post moves_project_step_moves_path(step), params: params
 
         # NOTE: used to simplify usage and custom test done in final spec file.
         @response # rubocop:disable RSpec/InstanceVariable
